@@ -14,7 +14,7 @@ window.APP_CONFIG = {
   // URL de votre base Firebase Realtime Database (voir README).
   // Laissée vide = mode démo (messages enregistrés seulement sur l'appareil).
   // Exemple : "https://iise-delegation-default-rtdb.firebaseio.com"
-  FIREBASE_URL: "",
+  FIREBASE_URL: "https://iise-delegation-52253-default-rtdb.firebaseio.com/",
 
   // Canaux de discussion. « annonces : true » = seuls les chefs peuvent écrire.
   CANAUX: [
