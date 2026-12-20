@@ -1,0 +1,13 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "d": {
+      "$code": {
+        ".read": true,
+        ".write": true,
+        "msgs": { "$canal": { ".indexOn": [] } }
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IISE 2027 – Délégation</title>
+<meta name="description" content="Application de gestion de la délégation : horaire, canal de discussion et membres.">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="IISE 2027">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Connexion -->
+<section id="login" class="login" hidden>
+  <div class="login-in">
+    <img src="assets/logo.png" alt="Logo IISE ULaval 599" class="login-logo">
+    <h1>Délégation<br>IISE 2027</h1>
+    <p class="intro">Horaire, discussions et membres de la délégation, au même endroit.</p>
+    <form id="login-form" autocomplete="on">
+      <label>Nom complet<input id="f-nom" required maxlength="40" autocomplete="name"></label>
+      <label>Téléphone (facultatif)<input id="f-tel" type="tel" maxlength="20" autocomplete="tel"></label>
+      <label>Code de délégation<input id="f-code" required maxlength="40" autocapitalize="none" autocomplete="off"></label>
+      <label class="coche"><input id="f-admin" type="checkbox"> Je suis chef de délégation</label>
+      <label id="f-pin-wrap" hidden>Code chef<input id="f-pin" type="password" maxlength="40" autocomplete="off"></label>
+      <p id="f-err" class="erreur" role="alert"></p>
+      <button id="f-go" class="btn" type="submit">Entrer</button>
+    </form>
+    <p id="demo-note" class="note" hidden>Mode démo : les messages restent sur cet appareil tant que Firebase n’est pas configuré.</p>
+  </div>
+</section>
+
+<!-- Application -->
+<div id="app" hidden>
+  <header class="top">
+    <div class="marque"><img src="assets/logo.png" alt=""><span id="bar-nom" class="titre">IISE 2027</span></div>
+    <nav id="nav" aria-label="Navigation principale">
+      <button data-v="accueil" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></button>
+      <button data-v="horaire"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Horaire</span></button>
+      <button data-v="canal"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Canal</span><em id="badge" class="pastille" hidden></em></button>
+      <button data-v="delegation"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 5a3.5 3.5 0 0 1 0 7M18 14.3c2.2.7 3.5 2.6 3.5 5.7"/></svg><span>Délégation</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="v-accueil" class="vue"><div id="accueil" class="contenu"></div></section>
+
+    <section id="v-horaire" class="vue" hidden>
+      <div class="barre-outils contenu">
+        <p id="cal-hint" class="note" hidden>Ajoutez la date du vendredi dans <code>js/config.js</code> pour afficher les dates, l’heure actuelle et l’export vers l’agenda.</p>
+        <button id="btn-ics-all" class="btn sec" disabled>Ajouter tout à mon agenda</button>
+      </div>
+      <div id="cal" class="cal"></div>
+    </section>
+
+    <section id="v-canal" class="vue canal" hidden>
+      <div id="chips" class="chips" role="group" aria-label="Canaux"></div>
+      <div id="hors-ligne" class="hors" hidden>Hors ligne : les messages seront synchronisés au retour du réseau.</div>
+      <div id="msgs" class="msgs" aria-live="polite"></div>
+      <form id="compose" class="compose">
+        <textarea id="msg-in" rows="1" maxlength="1000" aria-label="Message"></textarea>
+        <button id="msg-go" class="envoyer" aria-label="Envoyer"><svg viewBox="0 0 24 24"><path d="M3 11.5 21 3l-8.5 18-2-7.5z"/></svg></button>
+      </form>
+    </section>
+
+    <section id="v-delegation" class="vue" hidden><div id="deleg" class="contenu"></div></section>
+  </main>
+</div>
+
+<dialog id="detail" class="feuille">
+  <button id="d-close" class="fermer" aria-label="Fermer">×</button>
+  <h2 id="d-titre"></h2>
+  <p id="d-heure"></p>
+  <p id="d-lieu" class="lieu"></p>
+  <p id="d-notes"></p>
+  <button id="d-ics" class="btn">Ajouter à mon agenda</button>
+  <p id="d-ics-hint" class="note">Disponible dès que la date du vendredi est définie dans la configuration.</p>
+</dialog>
+
+<script src="js/config.js"></script>
+<script src="js/schedule.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
